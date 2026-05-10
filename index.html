@@ -1,0 +1,192 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>JS DOM Mastery - Chapters 41-44</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+    <div class="container">
+        <!-- Header -->
+        <header class="header">
+            <div class="header-content">
+                <i class="fas fa-code header-icon"></i>
+                <h1>JavaScript DOM Mastery</h1>
+                <p>Interactive Learning - Chapters 41-44</p>
+            </div>
+            <div class="score-board">
+                <span>Score: <span id="score">0</span></span>
+                <span>Level: <span id="level">1</span></span>
+            </div>
+        </header>
+
+        <!-- Main Content -->
+        <main class="main-content">
+            <!-- Navigation Tabs -->
+            <nav class="tabs-nav">
+                <button class="tab-btn active" data-tab="ch41">
+                    <i class="fas fa-search"></i> Ch 41: getElementById
+                </button>
+                <button class="tab-btn" data-tab="ch42">
+                    <i class="fas fa-tags"></i> Ch 42: querySelector
+                </button>
+                <button class="tab-btn" data-tab="ch43">
+                    <i class="fas fa-list"></i> Ch 43: Multiple Elements
+                </button>
+                <button class="tab-btn" data-tab="ch44">
+                    <i class="fas fa-exchange-alt"></i> Ch 44: Properties
+                </button>
+                <button class="tab-btn" data-tab="challenge">
+                    <i class="fas fa-trophy"></i> Challenge
+                </button>
+            </nav>
+
+            <!-- Tab Content -->
+            <div class="tab-content">
+                <!-- Chapter 41: getElementById -->
+                <section id="ch41" class="tab-panel active">
+                    <h2>Chapter 41: document.getElementById()</h2>
+                    <div class="demo-area">
+                        <div class="demo-box" id="demoBox41">
+                            Click buttons to manipulate me!
+                        </div>
+                        <div class="demo-controls">
+                            <button onclick="changeColor41()">Change Color</button>
+                            <button onclick="changeText41()">Change Text</button>
+                            <button onclick="toggleVisibility41()">Toggle Visibility</button>
+                        </div>
+                    </div>
+                    <div class="code-snippet">
+                        <pre><code id="code41">
+// Chapter 41 Example
+let box = document.getElementById('demoBox41');
+box.style.backgroundColor = 'red';
+box.innerHTML = 'New Text!';
+box.style.display = 'none';
+                        </code></pre>
+                    </div>
+                    <button class="quiz-btn" onclick="quiz41()">Take Quiz (+10 pts)</button>
+                </section>
+
+                <!-- Chapter 42: querySelector -->
+                <section id="ch42" class="tab-panel">
+                    <h2>Chapter 42: querySelector() & querySelectorAll()</h2>
+                    <div class="demo-area">
+                        <div class="card-grid">
+                            <div class="card" data-color="red">Red Card</div>
+                            <div class="card" data-color="blue">Blue Card</div>
+                            <div class="card special" data-color="green">Green Special</div>
+                        </div>
+                        <div class="demo-controls">
+                            <button onclick="selectFirstCard()">First Card</button>
+                            <button onclick="selectSpecialCard()">Special Card</button>
+                            <button onclick="selectAllCards()">All Cards</button>
+                        </div>
+                    </div>
+                    <div class="code-snippet">
+                        <pre><code id="code42">
+// Chapter 42 Examples
+let firstCard = document.querySelector('.card');
+let specialCard = document.querySelector('.special');
+let allCards = document.querySelectorAll('.card');
+                        </code></pre>
+                    </div>
+                    <button class="quiz-btn" onclick="quiz42()">Take Quiz (+15 pts)</button>
+                </section>
+
+                <!-- Chapter 43: Multiple Elements -->
+                <section id="ch43" class="tab-panel">
+                    <h2>Chapter 43: Working with Multiple Elements</h2>
+                    <div class="demo-area">
+                        <ul class="item-list" id="itemList">
+                            <li class="item">Item 1</li>
+                            <li class="item">Item 2</li>
+                            <li class="item">Item 3</li>
+                            <li class="item">Item 4</li>
+                        </ul>
+                        <div class="demo-controls">
+                            <button onclick="highlightAllItems()">Highlight All</button>
+                            <button onclick="removeFirstItem()">Remove First</button>
+                            <button onclick="addRandomItem()">Add Random</button>
+                        </div>
+                    </div>
+                    <div class="code-snippet">
+                        <pre><code id="code43">
+// Chapter 43 Example
+let items = document.querySelectorAll('.item');
+items.forEach(item => {
+    item.style.color = 'blue';
+});
+                        </code></pre>
+                    </div>
+                    <button class="quiz-btn" onclick="quiz43()">Take Quiz (+20 pts)</button>
+                </section>
+
+                <!-- Chapter 44: Element Properties -->
+                <section id="ch44" class="tab-panel">
+                    <h2>Chapter 44: Element Properties & Attributes</h2>
+                    <div class="demo-area">
+                        <div class="property-demo">
+                            <input type="text" id="propertyInput" placeholder="Type here..." value="Hello World">
+                            <p>Text: <span id="textValue">Hello World</span></p>
+                            <p>Value: <span id="inputValue">Hello World</span></p>
+                            <p>Length: <span id="textLength">11</span></p>
+                        </div>
+                        <div class="demo-controls">
+                            <button onclick="updateProperties()">Update Properties</button>
+                            <button onclick="readAttributes()">Read Attributes</button>
+                        </div>
+                    </div>
+                    <div class="code-snippet">
+                        <pre><code id="code44">
+// Chapter 44 Examples
+let input = document.getElementById('propertyInput');
+console.log(input.value);
+console.log(input.getAttribute('placeholder'));
+input.setAttribute('type', 'password');
+                        </code></pre>
+                    </div>
+                    <button class="quiz-btn" onclick="quiz44()">Take Quiz (+25 pts)</button>
+                </section>
+
+                <!-- Final Challenge -->
+                <section id="challenge" class="tab-panel">
+                    <h2><i class="fas fa-crown"></i> Final Challenge - Build Todo List!</h2>
+                    <div class="challenge-area">
+                        <div class="todo-container">
+                            <div class="todo-header">
+                                <input type="text" id="todoInput" placeholder="Enter task...">
+                                <button onclick="addTodo()">Add Task</button>
+                            </div>
+                            <ul id="todoList" class="todo-list"></ul>
+                        </div>
+                    </div>
+                    <div class="challenge-instructions">
+                        <h3>Instructions:</h3>
+                        <ol>
+                            <li>Use <code>getElementById</code> to get elements</li>
+                            <li>Use <code>querySelector</code> for styling</li>
+                            <li>Loop through list items with <code>querySelectorAll</code></li>
+                            <li>Update properties and attributes</li>
+                            <li>Complete 5 tasks to win! 🎉</li>
+                        </ol>
+                    </div>
+                    <button class="challenge-btn" onclick="completeChallenge()">Submit Challenge (+50 pts)</button>
+                </section>
+            </div>
+        </main>
+    </div>
+
+    <!-- Quiz Modal -->
+    <div id="quizModal" class="modal">
+        <div class="modal-content">
+            <span class="close" onclick="closeQuiz()">&times;</span>
+            <div id="quizContent"></div>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
